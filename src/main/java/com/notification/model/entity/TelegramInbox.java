@@ -1,14 +1,16 @@
-package com.entity;
+package com.notification.model.entity;
 
 import jakarta.persistence.*;
+import lombok.Data;
 import org.hibernate.annotations.CreationTimestamp;
 
 import java.time.LocalDateTime;
 import java.util.UUID;
 
 @Entity
-public class PushInbox {
-
+@Data
+@Table(name = "telegram_inbox")
+public class TelegramInbox {
     @Id
     @GeneratedValue(strategy = GenerationType.AUTO)
     private UUID id;
@@ -31,4 +33,16 @@ public class PushInbox {
 
     @Column
     private int attempt;
+
+    public TelegramInbox(String topic, String key, String value) {
+        this.topic = topic;
+        this.key = key;
+        this.value = value;
+        processed = false;
+        attempt = 0;
+    }
+
+    public TelegramInbox() {
+
+    }
 }

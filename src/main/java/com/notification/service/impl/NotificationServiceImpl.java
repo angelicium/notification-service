@@ -1,4 +1,4 @@
-package com.service.impl;
+package com.notification.service.impl;
 
 public class NotificationServiceImpl {
 }
