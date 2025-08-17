@@ -1,4 +1,4 @@
-package com;
+package com.notification;
 
 
 import org.springframework.boot.SpringApplication;

@@ -1,4 +1,4 @@
-package com.service;
+package com.notification.service;
 
 public interface NotificationService {
 }

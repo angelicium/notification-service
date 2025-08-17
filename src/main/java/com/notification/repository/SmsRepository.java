@@ -1,11 +1,13 @@
-package com.repository;
+package com.notification.repository;
 
-import com.entity.SmsInbox;
+import com.notification.model.entity.SmsInbox;
 import org.springframework.data.jpa.repository.JpaRepository;
 import org.springframework.stereotype.Repository;
 
+import java.util.List;
 import java.util.UUID;
 
 @Repository
 public interface SmsRepository extends JpaRepository<SmsInbox, UUID> {
+    public List<SmsInbox> findAllByKeyAndValue(String key, String value);
 }

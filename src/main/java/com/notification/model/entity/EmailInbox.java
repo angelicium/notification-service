@@ -1,14 +1,17 @@
-package com.entity;
+package com.notification.model.entity;
 
 import jakarta.persistence.*;
-import jakarta.validation.constraints.NotNull;
+import lombok.Builder;
+import lombok.Data;
 import org.hibernate.annotations.CreationTimestamp;
 
 import java.time.LocalDateTime;
 import java.util.UUID;
 
 @Entity
-public class SmsInbox {
+@Data
+@Table(name = "email_inbox")
+public class EmailInbox {
 
     @Id
     @GeneratedValue(strategy = GenerationType.AUTO)
@@ -32,4 +35,17 @@ public class SmsInbox {
 
     @Column
     private int attempt;
+
+    public EmailInbox(String topic, String key, String value) {
+        this.topic = topic;
+        this.key = key;
+        this.value = value;
+        processed = false;
+        attempt = 0;
+    }
+
+    public EmailInbox() {
+
+    }
 }
+
